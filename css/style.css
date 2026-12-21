@@ -172,6 +172,7 @@ body.contact-visible .topbar {
 
 /* ---------- 6. Travaux ---------- */
 .works { padding: 1rem 0 2rem; }
+.works + .works { padding-top: 9rem; }
 
 .works-list {
   display: flex;

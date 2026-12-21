@@ -9,6 +9,9 @@
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const liste = document.getElementById("liste-travaux");
+// Les vidéos avec "seccion": "interviews" vont dans leur propre section
+const listeInterviews = document.getElementById("liste-interviews");
+const estInterview = (video) => video.seccion === "interviews";
 
 // Observateur pour faire apparaître les textes une seule fois
 const revealObserver = new IntersectionObserver((entries) => {
@@ -31,12 +34,20 @@ async function chargerVideos() {
   try {
     const reponse = await fetch("videos.json", { cache: "no-cache" });
     if (!reponse.ok) throw new Error(reponse.status);
-    const videos = await reponse.json();
+    const donnees = await reponse.json();
+    // Même ordre que dans la page : les travaux, puis les interviews
+    const videos = [
+      ...donnees.filter((v) => !estInterview(v)),
+      ...donnees.filter(estInterview),
+    ];
     if (videos.length === 0) {
       liste.innerHTML = '<p class="notice">Les vidéos arrivent bientôt.</p>';
       return;
     }
-    liste.replaceChildren(...videos.map(creerFiche));
+    const fiches = videos.map(creerFiche);
+    liste.replaceChildren(...fiches.filter((_, i) => !estInterview(videos[i])));
+    listeInterviews.replaceChildren(...fiches.filter((_, i) => estInterview(videos[i])));
+    document.getElementById("interviews").hidden = !videos.some(estInterview);
     creerEventail(videos);
     creerPistes(videos);
   } catch (erreur) {

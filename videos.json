@@ -62,5 +62,15 @@
     "descripcion": "Un nom révélé sous les projecteurs d’une scène.",
     "formato": "16:9",
     "modo": "bucle"
+  },
+  {
+    "archivo": "media/mariage-interviews.mp4",
+    "miniatura": "media/mariage-interviews.jpg",
+    "titulo": "Interviews de mariage",
+    "tipo": "Interviews et sous-titres",
+    "descripcion": "Les invités imaginent la tenue des mariés. Extrait d’un film de 16 minutes : participation au tournage des interviews et création de tous les sous-titres.",
+    "formato": "9:16",
+    "modo": "sonido",
+    "seccion": "interviews"
   }
 ]
