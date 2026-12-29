@@ -9,6 +9,51 @@
     "modo": "sonido"
   },
   {
+    "archivo": "media/okorners-pigeon.mp4",
+    "miniatura": "media/okorners-pigeon.jpg",
+    "titulo": "O’Korners, le pigeon",
+    "tipo": "Publicité",
+    "descripcion": "Un pigeon fixe son burger à travers la vitre. Une seconde d’inattention, et le burger a disparu. Idée, tournage et montage, avec quelques plans et voix créés par IA.",
+    "formato": "9:16",
+    "modo": "sonido"
+  },
+  {
+    "archivo": "media/okorners-vous-aussi.mp4",
+    "miniatura": "media/okorners-vous-aussi.jpg",
+    "titulo": "O’Korners, « Vous aussi »",
+    "tipo": "Sketch pour les réseaux",
+    "descripcion": "On lui souhaite bon appétit, elle répond « vous aussi ». Il la prend au mot. Idée, tournage, montage et sous-titres.",
+    "formato": "9:16",
+    "modo": "sonido"
+  },
+  {
+    "archivo": "media/okorners-11-doigts.mp4",
+    "miniatura": "media/okorners-11-doigts.jpg",
+    "titulo": "O’Korners, les 11 doigts",
+    "tipo": "Sketch pour les réseaux",
+    "descripcion": "La commande prend un peu de temps, alors on distrait le client avec un tour de magie douteux. Idée, tournage, montage et sous-titres.",
+    "formato": "9:16",
+    "modo": "sonido"
+  },
+  {
+    "archivo": "media/okorners-resolution.mp4",
+    "miniatura": "media/okorners-resolution.jpg",
+    "titulo": "O’Korners, ma résolution 2027",
+    "tipo": "Sketch pour les réseaux",
+    "descripcion": "Elle a promis de manger léger cette année. Puis elle regarde la carte. Idée, tournage, montage et sous-titres.",
+    "formato": "9:16",
+    "modo": "sonido"
+  },
+  {
+    "archivo": "media/okorners-restaurant.mp4",
+    "miniatura": "media/okorners-restaurant.jpg",
+    "titulo": "O’Korners en musique",
+    "tipo": "Visite rythmée",
+    "descripcion": "Le bâtiment tombe du ciel pièce par pièce, puis on découvre la salle et les plats au rythme de la musique. Tournage, montage et son, avec quelques plans créés par IA.",
+    "formato": "9:16",
+    "modo": "sonido"
+  },
+  {
     "archivo": "media/pub-origine.mp4",
     "miniatura": "media/pub-origine.jpg",
     "titulo": "Origine Toilettage",
