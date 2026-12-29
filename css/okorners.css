@@ -1,0 +1,145 @@
+/* =========================================================
+   Thème de la page « O'Korners Pub »
+   La page est la salle du restaurant, de haut en bas :
+   lattes du plafond, bande de LED, mur végétal et néon,
+   puis les banquettes orange et la table en bois.
+   ========================================================= */
+.theme-okorners {
+  --noir: #07170f;            /* vert très sombre du mur végétal */
+  --gris: #c9d3c4;            /* texte secondaire */
+  --gris-fonce: #1b3325;
+  --orange: #ff6a2b;
+  --bois: #e5b872;
+  --neon: #cfeeff;
+  /* Clips de la timeline aux couleurs du lieu */
+  --rose: #ff6a2b;
+  --ciel: #8fd6ff;
+  --vert: #6dbb74;
+  --ambre: #e5b872;
+  --sans: "Work Sans", "Hanken Grotesk", Arial, sans-serif;
+}
+
+/* ---------- Le mur végétal (photo du restaurant) ---------- */
+.theme-okorners body { position: relative; }
+.theme-okorners body::before {
+  position: absolute;
+  opacity: 1;
+  background:
+    linear-gradient(rgb(5 20 12 / 0.7), rgb(5 20 12 / 0.7)),
+    url("../media/okorners-plantes.jpg") 50% 0 / 1200px auto;
+  transition: opacity 700ms var(--ease-out);
+}
+.theme-okorners body.lights-down::before { opacity: 0.3; }
+
+/* ---------- Les lattes et la bande de LED ---------- */
+.lattes {
+  position: relative;
+  height: clamp(6.5rem, 15vw, 11rem);
+  background:
+    linear-gradient(rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.05) 70%, rgb(0 0 0 / 0.45)),
+    repeating-linear-gradient(90deg, #c9c4b9 0 10px, #8d887e 10px 14px, #2b2a27 14px 24px);
+  border-bottom: 3px solid #fffbe8;
+  box-shadow: 0 2px 14px 2px rgb(255 247 214 / 0.75), 0 24px 90px 10px rgb(214 255 190 / 0.28);
+  transition: opacity 700ms var(--ease-out);
+}
+.theme-okorners body.lights-down :is(.lattes, .banquettes) { opacity: 0.15; }
+
+/* ---------- L'enseigne au néon ---------- */
+.page-dossier .opening { padding-top: 3rem; padding-bottom: 5rem; }
+.page-dossier .enseigne {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 46rem);
+  margin-top: 1rem;
+}
+.neon-logo { display: block; width: 100%; height: auto; overflow: visible; }
+.tube { fill: none; stroke-width: 6; stroke-linejoin: round; }
+.tube-blanc {
+  stroke: #f6fcff;
+  filter: drop-shadow(0 0 5px #7fd0ff) drop-shadow(0 0 20px rgb(64 170 255 / 0.85));
+}
+.tube-orange {
+  stroke: #ffd9b8;
+  filter: drop-shadow(0 0 5px #ff6a1a) drop-shadow(0 0 18px #ff5a0a);
+}
+.page-dossier .enseigne em {
+  align-self: flex-end;
+  margin: -0.12em 4% 0 0;
+  font-family: "Sacramento", cursive;
+  font-size: clamp(4rem, 15vw, 7.5rem);
+  font-style: normal;
+  line-height: 1;
+  color: #ffe3c2;
+  text-shadow: 0 0 6px #ff8a2b, 0 0 22px #ff6a10, 0 0 48px rgb(255 90 0 / 0.7);
+}
+/* Le néon s'allume une fois, à l'arrivée */
+@media (prefers-reduced-motion: no-preference) {
+  .neon-logo { animation: allumer 900ms linear both; }
+  .enseigne em { animation: allumer 900ms 350ms linear both; }
+}
+@keyframes allumer {
+  0% { opacity: 0.12; }
+  25% { opacity: 0.85; }
+  40% { opacity: 0.3; }
+  70%, 100% { opacity: 1; }
+}
+
+.page-dossier .intro { color: var(--blanc); max-width: 44ch; }
+.theme-okorners .text-action { text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+.theme-okorners .topbar-link { background: var(--noir); }
+
+/* ---------- Les vidéos : un cadre de néon qui s'allume à la lecture ---------- */
+.theme-okorners .frame { border-radius: 18px; }
+.theme-okorners .frame video { border-radius: inherit; }
+.theme-okorners .frame::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  pointer-events: none;
+  border: 3px solid var(--tube);
+  border-radius: 26px;
+  opacity: 0.6;
+  box-shadow: 0 0 10px var(--lueur), inset 0 0 8px var(--lueur);
+  transition: opacity 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+.theme-okorners .work { --tube: #ffc9a0; --lueur: #ff5a0a; }
+.theme-okorners .work:nth-child(even) { --tube: #e3f5ff; --lueur: #39a9ff; }
+.theme-okorners .work.is-playing .frame::after {
+  opacity: 1;
+  box-shadow: 0 0 14px var(--lueur), 0 0 60px var(--lueur), inset 0 0 12px var(--lueur);
+}
+.theme-okorners .frame::before { opacity: 0.25; }
+
+.theme-okorners .work[data-orientation="vertical"] .work-title {
+  font-family: var(--sans);
+  font-size: clamp(2.125rem, 3.7vw, 3.75rem);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.theme-okorners .credits dt { color: var(--bois); }
+
+/* ---------- Les banquettes et la table ---------- */
+.page-dossier .works { padding-bottom: 7rem; }
+.banquettes {
+  height: clamp(6.5rem, 13vw, 10rem);
+  background: url("../icons/okorners-banquette.svg") 50% 100% / auto 100% round no-repeat;
+  background-size: clamp(13rem, 26vw, 20rem) 100%;
+  transition: opacity 700ms var(--ease-out);
+}
+.theme-okorners .retour {
+  padding: 3.5rem var(--marge) 1.5rem;
+  border-top: 6px solid #f3cf93;
+}
+.theme-okorners .retour,
+.theme-okorners .footer { background: #d9a95c url("../media/okorners-bois.jpg") 50% 0 / 1200px auto; color: #241505; }
+.theme-okorners .retour .text-action { color: #241505; font-size: 0.9375rem; font-weight: 600; text-decoration-color: #a5300c; }
+.theme-okorners .footer { background-position: 50% -160px; font-weight: 500; }
+@media (hover: hover) {
+  .theme-okorners .text-action:hover { text-decoration-color: currentColor; }
+}
+
+/* ---------- Lisibilité : le texte se détache des feuilles et du bois ---------- */
+.theme-okorners :is(.intro, .work-text) { text-shadow: 0 0 10px var(--noir), 0 0 3px var(--noir); }
+.theme-okorners .playhead span { padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--noir); color: var(--blanc); }
