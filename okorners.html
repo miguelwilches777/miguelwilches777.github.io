@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O’Korners Pub · Miguel Moreno</title>
+  <meta name="description" content="Cinq vidéos verticales pour le restaurant O’Korners, à Ris-Orangis, expliquées une par une. Portfolio de Miguel Moreno, monteur vidéo.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:title" content="O’Korners Pub · Miguel Moreno">
+  <meta property="og:description" content="Cinq vidéos pour un restaurant, expliquées une par une.">
+  <meta property="og:image" content="media/okorners-restaurant.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='24' font-family='Didot,Georgia,serif' font-style='italic' font-size='24' fill='%23f2f0ea' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261229">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/main.js?v=20261229" defer></script>
+</head>
+<body class="page-dossier" data-dossier="okorners">
+  <a class="skip" href="#travaux">Aller aux vidéos</a>
+
+  <header class="topbar">
+    <a href="./#contact" class="topbar-link">Contact</a>
+  </header>
+
+  <div class="rail rail-tc" aria-hidden="true">
+    <div class="playhead"><span id="timecode">00:00:00:00</span></div>
+  </div>
+  <nav class="rail rail-clips" id="pistes" aria-label="Accès rapide aux vidéos"></nav>
+
+  <main>
+    <section class="opening" id="presentation" aria-labelledby="nom">
+      <a class="text-action" href="./#travaux">Retour au portfolio</a>
+      <h1 id="nom" translate="no">O’Korners <em>Pub</em></h1>
+      <p class="intro">
+        Cinq vidéos verticales pour O’Korners, un restaurant de Ris&#8209;Orangis.
+        Sur son compte, c’est la comédie qui marche le mieux&nbsp;: je suis parti de là
+        pour quatre d’entre elles. La cinquième fait visiter le lieu en musique.
+      </p>
+    </section>
+
+    <!-- Vidéos de videos.json avec "carpeta": "okorners" -->
+    <section id="travaux" class="works" aria-label="Les cinq vidéos">
+      <div id="liste-travaux" class="works-list" aria-live="polite">
+        <noscript><p class="notice">Activez JavaScript pour voir les vidéos.</p></noscript>
+      </div>
+    </section>
+
+    <div class="retour" id="retour">
+      <a class="text-action" href="./#travaux">Retour au portfolio</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee">2026</span> Miguel Moreno</p>
+  </footer>
+</body>
+</html>

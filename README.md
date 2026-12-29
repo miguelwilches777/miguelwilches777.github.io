@@ -84,6 +84,8 @@ Abre `videos.json` con el Bloc de notas o VS Code. Verás una lista de "fichas",
 | `modo` | `"sonido"` = con reproductor y sonido · `"bucle"` = se reproduce solo, sin sonido, en bucle |
 | `transparente` | *(opcional)* pon `"transparente": true` si el vídeo tiene **fondo negro** (por ejemplo un logo incrustado): el negro desaparece y el vídeo flota sobre la página. Si no lo necesitas, no lo pongas. |
 | `seccion` | *(opcional)* pon `"seccion": "interviews"` para que el vídeo salga en la parte **Interviews & sous-titres** en vez de en Travaux. |
+| `carpeta` | *(opcional)* mete el vídeo en una carpeta: no sale en la portada, sino en la página de esa carpeta. Ver «E». |
+| `idea`, `rol`, `ia` | *(opcional)* explicación extra: la idea, tu papel y qué se hizo con IA. |
 
 ⚠️ **Las comas:** entre una ficha y la siguiente va una coma `},`. La **última** ficha de la lista termina en `}` **sin coma**. Las comillas `"` son obligatorias. Si algo de esto falla, la web muestra «Les vidéos n’ont pas pu être chargées». En ese caso revisa las comas.
 
@@ -148,3 +150,11 @@ Los canales están escritos directamente en `index.html`, dentro de `<section cl
 - **Botones:** cada `<a class="reseau" href="ENLACE">` es un botón. Cambia el `href` por el enlace de tu perfil. El icono lo decide la clase: `ico-yt` (YouTube), `ico-ig` (Instagram), `ico-tt` (TikTok).
 
 Para **añadir un canal**, copia un `<article class="chaine"> … </article>` entero, pégalo debajo y cambia los datos. Para el color del punto usa `d1` (rosa), `d2` (cielo), `d3` (verde) o `d4` (ámbar).
+
+---
+
+## E. Carpetas (por ejemplo «O’Korners Pub»)
+
+- La **carpeta de la portada** es una ficha de `videos.json` con `"modo": "carpeta"`, su `titulo`, su `descripcion` y la `pagina` que abre.
+- Los **vídeos de dentro** son fichas normales con `"carpeta": "okorners"`.
+- La **página** es `okorners.html`. Para otra carpeta, cópiala con otro nombre, cambia los textos y pon el nombre de la carpeta en `<body data-dossier="...">`.

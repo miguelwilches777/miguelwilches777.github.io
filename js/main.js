@@ -12,6 +12,10 @@ const liste = document.getElementById("liste-travaux");
 // Les vidéos avec "seccion": "interviews" vont dans leur propre section
 const listeInterviews = document.getElementById("liste-interviews");
 const estInterview = (video) => video.seccion === "interviews";
+// Dossiers : "carpeta" regroupe des vidéos sur leur propre page (ex. okorners.html,
+// où <body data-dossier="okorners">). Sur l'accueil, on ne voit que la pochette.
+const dossierPage = document.body.dataset.dossier;
+const estPochette = (video) => video.modo === "carpeta";
 
 // Observateur pour faire apparaître les textes une seule fois
 const revealObserver = new IntersectionObserver((entries) => {
@@ -25,7 +29,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 // Le lien "Contact" du haut disparaît quand la section Contact est à l'écran
 const contact = document.getElementById("contact");
-new IntersectionObserver(([entry]) => {
+if (contact) new IntersectionObserver(([entry]) => {
   document.body.classList.toggle("contact-visible", entry.isIntersecting);
 }, { threshold: 0.2 }).observe(contact);
 
@@ -36,20 +40,31 @@ async function chargerVideos() {
     if (!reponse.ok) throw new Error(reponse.status);
     const donnees = await reponse.json();
     // Même ordre que dans la page : les travaux, puis les interviews
+    const visibles = donnees.filter((v) => dossierPage
+      ? v.carpeta === dossierPage && !estPochette(v)
+      : !v.carpeta || estPochette(v));
     const videos = [
-      ...donnees.filter((v) => !estInterview(v)),
-      ...donnees.filter(estInterview),
+      ...visibles.filter((v) => !estInterview(v)),
+      ...visibles.filter(estInterview),
     ];
     if (videos.length === 0) {
       liste.innerHTML = '<p class="notice">Les vidéos arrivent bientôt.</p>';
       return;
     }
-    const fiches = videos.map(creerFiche);
+    const fiches = videos.map((video, i) => estPochette(video)
+      ? creerPochette(video, i, donnees.filter((v) => v.carpeta === video.carpeta && !estPochette(v)))
+      : creerFiche(video, i));
     liste.replaceChildren(...fiches.filter((_, i) => !estInterview(videos[i])));
-    listeInterviews.replaceChildren(...fiches.filter((_, i) => estInterview(videos[i])));
-    document.getElementById("interviews").hidden = !videos.some(estInterview);
+    if (listeInterviews) {
+      listeInterviews.replaceChildren(...fiches.filter((_, i) => estInterview(videos[i])));
+      document.getElementById("interviews").hidden = !videos.some(estInterview);
+    }
     creerEventail(videos);
     creerPistes(videos);
+    // Les vidéos arrivent après le chargement : on va à l'ancre demandée (#interviews, #contact...)
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }
   } catch (erreur) {
     console.error("videos.json :", erreur);
     liste.innerHTML =
@@ -77,7 +92,7 @@ function creerEventail(videos) {
   if (!eventail) return;
   const cartes = videos
     .map((video, i) => ({ video, i }))
-    .filter(({ video }) => lireFormat(video.formato).orientation === "vertical")
+    .filter(({ video }) => !estPochette(video) && lireFormat(video.formato).orientation === "vertical")
     .slice(0, 4)
     .map(({ video, i }, n, tout) => {
       const lien = document.createElement("a");
@@ -128,9 +143,9 @@ function creerPistes(videos) {
     creerClip("presentation", "Présentation", gris),
     ...videos.map((video, i) =>
       creerClip(`travail-${i + 1}`, video.titulo, COULEURS[i % COULEURS.length])),
-    creerClip("logiciels", "Logiciels", gris),
-    creerClip("chaines", "Chaînes", gris),
-    creerClip("contact", "Contact", gris),
+    ...[["logiciels", "Logiciels"], ["chaines", "Chaînes"], ["contact", "Contact"], ["retour", "Retour"]]
+      .filter(([id]) => document.getElementById(id))
+      .map(([id, nom]) => creerClip(id, nom, gris)),
   );
   placerClips();
   suivreDefilement();
@@ -185,6 +200,38 @@ document.fonts?.ready.then(placerClips);
 // Le bandeau défilant : on duplique son contenu pour une boucle sans coupure
 const piste = document.querySelector(".ticker-track");
 if (piste) piste.append(...[...piste.children].map((n) => n.cloneNode(true)));
+
+// La pochette d'un dossier : les miniatures dépassent, un clic ouvre la page du dossier
+function creerPochette(dossier, index, contenu) {
+  const article = document.createElement("article");
+  article.className = "work dossier";
+  article.id = `travail-${index + 1}`;
+  article.innerHTML = `
+    <a class="pochette">
+      <span class="pochette-cartes" aria-hidden="true"></span>
+      <span class="pochette-face">
+        <h3 class="pochette-titre"></h3>
+        <span class="pochette-nombre"></span>
+      </span>
+    </a>
+    <p class="work-desc"></p>`;
+  article.querySelector(".pochette").href = dossier.pagina;
+  article.querySelector(".pochette-titre").textContent = dossier.titulo;
+  article.querySelector(".pochette-nombre").textContent = `Voir les ${contenu.length} vidéos`;
+  article.querySelector(".work-desc").textContent = dossier.descripcion;
+  article.querySelector(".pochette-cartes").append(...contenu.map((video, n) => {
+    const img = document.createElement("img");
+    img.src = video.miniatura;
+    img.alt = "";
+    img.width = 180;
+    img.height = 320;
+    img.decoding = "async";
+    // De -1 (gauche) à 1 (droite), comme l'éventail
+    img.style.setProperty("--pos", contenu.length > 1 ? (n / (contenu.length - 1)) * 2 - 1 : 0);
+    return img;
+  }));
+  return article;
+}
 
 function creerFiche(video, index) {
   const format = lireFormat(video.formato);
@@ -241,6 +288,22 @@ function creerFiche(video, index) {
   texte.querySelector(".work-desc").textContent = video.descripcion;
   texte.querySelector(".c-type").textContent = video.tipo;
   texte.querySelector(".c-format").textContent = format.label;
+
+  // Dans un dossier, chaque vidéo est expliquée : l'idée, le rôle, l'usage de l'IA
+  if (video.idea) {
+    const idee = document.createElement("p");
+    idee.className = "work-desc work-idee";
+    idee.textContent = video.idea;
+    texte.querySelector(".work-desc").after(idee);
+  }
+  for (const [nom, valeur] of [["Mon rôle", video.rol], ["IA", video.ia]]) {
+    if (!valeur) continue;
+    const dt = document.createElement("dt");
+    dt.textContent = nom;
+    const dd = document.createElement("dd");
+    dd.textContent = valeur;
+    texte.querySelector(".credits").append(dt, dd);
+  }
 
   // Les boucles de plus de 5 s doivent pouvoir être mises en pause :
   // le bouton est une ligne de plus dans les crédits ("Boucle | Pause")

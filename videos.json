@@ -9,49 +9,73 @@
     "modo": "sonido"
   },
   {
+    "modo": "carpeta",
+    "carpeta": "okorners",
+    "titulo": "O’Korners Pub",
+    "descripcion": "Quatre sketchs et une visite en musique pour un restaurant de Ris-Orangis.",
+    "pagina": "okorners.html"
+  },
+  {
     "archivo": "media/okorners-pigeon.mp4",
     "miniatura": "media/okorners-pigeon.jpg",
-    "titulo": "O’Korners, le pigeon",
+    "titulo": "Le pigeon",
     "tipo": "Publicité",
-    "descripcion": "Un pigeon fixe son burger à travers la vitre. Une seconde d’inattention, et le burger a disparu. Idée, tournage et montage, avec quelques plans et voix créés par IA.",
+    "descripcion": "Un pigeon fixe son burger à travers la vitre. Une seconde d’inattention, et le burger a disparu.",
+    "idea": "Pensée comme une vraie pub : une petite histoire drôle, puis l’enseigne et un slogan facile à retenir, « Chez O’Korners, on partage… ou pas ! ».",
+    "rol": "Idée, tournage, montage, effets",
+    "ia": "Quelques plans et voix",
     "formato": "9:16",
-    "modo": "sonido"
+    "modo": "sonido",
+    "carpeta": "okorners"
   },
   {
     "archivo": "media/okorners-vous-aussi.mp4",
     "miniatura": "media/okorners-vous-aussi.jpg",
-    "titulo": "O’Korners, « Vous aussi »",
-    "tipo": "Sketch pour les réseaux",
-    "descripcion": "On lui souhaite bon appétit, elle répond « vous aussi ». Il la prend au mot. Idée, tournage, montage et sous-titres.",
+    "titulo": "« Vous aussi »",
+    "tipo": "Sketch",
+    "descripcion": "On lui souhaite bon appétit, elle répond « vous aussi ». Il la prend au mot.",
+    "idea": "Une gêne que tout le monde a vécue, donc une vidéo qu’on envoie à un ami. Le plat reste au centre de la blague.",
+    "rol": "Idée, tournage, montage, sous-titres",
     "formato": "9:16",
-    "modo": "sonido"
+    "modo": "sonido",
+    "carpeta": "okorners"
   },
   {
     "archivo": "media/okorners-11-doigts.mp4",
     "miniatura": "media/okorners-11-doigts.jpg",
-    "titulo": "O’Korners, les 11 doigts",
-    "tipo": "Sketch pour les réseaux",
-    "descripcion": "La commande prend un peu de temps, alors on distrait le client avec un tour de magie douteux. Idée, tournage, montage et sous-titres.",
+    "titulo": "Les 11 doigts",
+    "tipo": "Sketch",
+    "descripcion": "La commande prend un peu de temps, alors on distrait le client. Avec un tour de magie douteux.",
+    "idea": "On voit la scène avec les yeux du client. Celui qui regarde finit par compter ses propres doigts, et reste jusqu’au bout.",
+    "rol": "Idée, tournage, montage, sous-titres",
     "formato": "9:16",
-    "modo": "sonido"
+    "modo": "sonido",
+    "carpeta": "okorners"
   },
   {
     "archivo": "media/okorners-resolution.mp4",
     "miniatura": "media/okorners-resolution.jpg",
-    "titulo": "O’Korners, ma résolution 2027",
-    "tipo": "Sketch pour les réseaux",
-    "descripcion": "Elle a promis de manger léger cette année. Puis elle regarde la carte. Idée, tournage, montage et sous-titres.",
+    "titulo": "Ma résolution 2027",
+    "tipo": "Sketch",
+    "descripcion": "Elle a promis de manger léger cette année. Puis elle regarde la carte.",
+    "idea": "Tout le monde connaît les bonnes résolutions qui ne tiennent pas. La blague fait défiler les plats sans ressembler à une publicité.",
+    "rol": "Idée, tournage, montage, sous-titres",
     "formato": "9:16",
-    "modo": "sonido"
+    "modo": "sonido",
+    "carpeta": "okorners"
   },
   {
     "archivo": "media/okorners-restaurant.mp4",
     "miniatura": "media/okorners-restaurant.jpg",
-    "titulo": "O’Korners en musique",
+    "titulo": "Le restaurant en musique",
     "tipo": "Visite rythmée",
-    "descripcion": "Le bâtiment tombe du ciel pièce par pièce, puis on découvre la salle et les plats au rythme de la musique. Tournage, montage et son, avec quelques plans créés par IA.",
+    "descripcion": "Le bâtiment tombe du ciel pièce par pièce, les portes s’ouvrent, et on découvre la salle et les plats.",
+    "idea": "Pas de comédie ici : la vidéo montre à quoi ressemble l’endroit et ce qu’on y mange, avec un changement de plan sur les temps forts de la musique.",
+    "rol": "Tournage, montage, effets, son",
+    "ia": "Quelques plans",
     "formato": "9:16",
-    "modo": "sonido"
+    "modo": "sonido",
+    "carpeta": "okorners"
   },
   {
     "archivo": "media/pub-origine.mp4",

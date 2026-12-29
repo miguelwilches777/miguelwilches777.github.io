@@ -1090,3 +1090,112 @@ body::before {
 .ico-yt { --icone: url("../icons/youtube.svg"); }
 .ico-ig { --icone: url("../icons/instagram.svg"); }
 .ico-tt { --icone: url("../icons/tiktok.svg"); }
+
+/* =========================================================
+   23. Dossiers : une pochette sur l'accueil, une page par dossier
+   ========================================================= */
+.pochette {
+  --papier: #d63a12;               /* orange O'Korners */
+  position: relative;
+  display: block;
+  width: min(100%, 38rem);
+  aspect-ratio: 10 / 9;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out);
+}
+.pochette:active { transform: scale(0.985); }
+
+/* Le dos de la pochette et son onglet */
+.pochette::before,
+.pochette::after {
+  content: "";
+  position: absolute;
+  background: #8f260b;
+}
+.pochette::before { inset: 30% 0 0; border-radius: 0 14px 14px; }
+.pochette::after { left: 0; top: 23%; width: 34%; height: 9%; border-radius: 14px 14px 0 0; }
+
+.pochette-cartes img {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(6% + var(--pos) * var(--pos) * 5%);
+  width: 25%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(0 0 0 / 0.7);
+  transform: translateX(calc(-50% + var(--pos) * 138%)) rotate(calc(var(--pos) * 7deg));
+  transition: transform 300ms var(--ease-out);
+}
+
+.pochette-face {
+  position: absolute;
+  z-index: 2;
+  inset: 46% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--papier);
+  color: #fff;
+  box-shadow: 0 -0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.55);
+  transform-origin: 50% 100%;
+  transition: transform 300ms var(--ease-out);
+}
+.pochette-titre {
+  font-family: var(--titre);
+  font-size: clamp(2.25rem, 10vw, 4.25rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.pochette-nombre {
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.dossier .work-desc { margin-top: 1.75rem; }
+
+@media (hover: hover) {
+  .pochette:hover .pochette-cartes img {
+    transform: translateX(calc(-50% + var(--pos) * 142%)) translateY(-7%) rotate(calc(var(--pos) * 9deg));
+  }
+  .pochette:hover .pochette-face { transform: perspective(60rem) rotateX(-9deg); }
+}
+
+/* La page d'un dossier */
+.page-dossier .opening { min-height: 0; padding-bottom: 4rem; }
+.page-dossier .works { padding-bottom: 4rem; }
+.retour { padding: 3rem var(--marge) 5rem; transition: opacity 700ms var(--ease-out); }
+body.lights-down .retour { opacity: 0.12; }
+.work .work-idee { color: var(--blanc); }
+
+/* Mobile : les textes sont plus longs, la vidéo passe au-dessus de son explication */
+@media (max-width: 47.99rem) {
+  .page-dossier .work[data-orientation="vertical"],
+  .page-dossier .work[data-orientation="vertical"]:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+  }
+  .page-dossier .work[data-orientation="vertical"] .frame {
+    order: 0;
+    justify-self: center;
+    width: min(100%, 20rem);
+  }
+  .page-dossier .work[data-orientation="vertical"] .work-text,
+  .page-dossier .work[data-orientation="vertical"]:nth-child(even) .work-text {
+    order: 1;
+    justify-self: center;
+    width: min(100%, 24rem);
+    text-align: left;
+  }
+  .page-dossier .work[data-orientation="vertical"] .work-title { font-size: 2.25rem; }
+  .page-dossier .work[data-orientation="vertical"] .work-desc { font-size: 1.0625rem; }
+}
